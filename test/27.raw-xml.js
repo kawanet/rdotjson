@@ -59,9 +59,15 @@ describe(TITLE, function() {
       assert.ok(R);
       assert.ok(R.string);
 
+      assert.equal(R.string.reference, "&#169; &#9786; &amp; &lt;b&gt;");
+
+      assert.equal(R.string.utf8, "Caf&#233;");
+
       assert.equal(R.string.quote, "&quot;FOO&quot; \\&apos;BAR\\&apos;");
 
       assert.equal(R.string.markup, "<font color=\"#ff4343\">FOO</font><i/><!-- BAR -->");
+
+      assert.equal(R.array.array[0], "&#169; <b>FOO</b>");
       done();
     });
   }));

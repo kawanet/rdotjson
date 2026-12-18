@@ -1,4 +1,4 @@
-// rtojson.js
+// rdotjson.js
 
 const {parseDocument, DomUtils} = require("htmlparser2");
 const {getString} = require("./lib/get-string");

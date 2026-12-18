@@ -122,9 +122,14 @@ const R = await rdotjson(xml);
 const format = rdotjson.format("csv");
 const csv = format(R);
 console.log(csv);
-// => string,action_settings,Settings
-//    string,app_name,MyApp
+// => string,app_name,MyApp
+//    string,action_settings,Settings
 ```
+
+Rows keep the input order by default. The `comment` option sorts them by type and name.
+
+- `{sort: true}` - sort rows by type and name.
+- `{sort: false}` - keep rows in the input order.
 
 ## CLI
 

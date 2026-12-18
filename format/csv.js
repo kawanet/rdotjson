@@ -15,7 +15,7 @@ const table_to_csv = require("../gist/table_to_csv");
 function csv(R, options) {
   if (!options) options = {};
 
-  const sortRows = !options.comment;
+  const sortRows = (options.sort != null) ? !!options.sort : !!options.comment;
   const objectMode = options.objectMode;
 
   const rows = [];
@@ -42,10 +42,10 @@ function csv(R, options) {
 
   return table_to_csv(rows);
 
-  // don't sort rows when {comment: true}
+  // the comment option sorts rows by name, unless the sort option is given
   function getKeys(hash) {
     const array = Object.keys(hash);
-    return sortRows ? array : array.sort();
+    return sortRows ? array.sort() : array;
   }
 
   // pick value property when {objectMode: true}

@@ -50,7 +50,8 @@ function rtojson(xml, options, callback) {
   const exclude = options.exclude && regexpForWildcard(options.exclude);
 
   // htmlparser2 accepts a string only. Buffer input is decoded as UTF-8.
-  const dom = parseDocument(String(xml), {xmlMode: true});
+  const source = String(xml);
+  const dom = parseDocument(source, {xmlMode: true, withStartIndices: true, withEndIndices: true});
 
   const R = options.R || {};
   // prepositive XML comments
@@ -150,8 +151,8 @@ function rtojson(xml, options, callback) {
     let val;
 
     if (options.xml) {
-      // keep the inner XML as-is, e.g. <b> tags and CDATA sections
-      val = DomUtils.getInnerHTML(item, {xmlMode: true});
+      // keep the inner XML as written in the source, e.g. <b> tags, CDATA sections and character references
+      val = getInnerXML(item);
     } else {
       val = getString(item);
       const filter = typeFilter[type];
@@ -167,6 +168,12 @@ function rtojson(xml, options, callback) {
     }
 
     return val;
+  }
+
+  function getInnerXML(item) {
+    const first = item.firstChild;
+    if (!first) return "";
+    return source.slice(first.startIndex, item.lastChild.endIndex + 1);
   }
 
   function appendComment(comment) {

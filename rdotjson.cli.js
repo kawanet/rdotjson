@@ -18,7 +18,7 @@ function main() {
 
   if (!Object.keys(options).length) {
     const cmd = process.argv[1].replace(/^.*\//, "");
-    return error("Usage: " + cmd + " app/src/main/res/values/*.xml --output=R.swift");
+    return error("Usage: " + cmd + " app/src/main/res/values/*.xml --output=R.json");
   }
   const R = options.R = {};
   next();

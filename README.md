@@ -152,8 +152,10 @@ rdotjson app/src/main/res/values/strings.xml --format=csv > strings.csv
 - `--comment=right` - include right-side XML comment within the same line
 - `--exclude='*_android'` - specify key names to exclude. Wildcard available.
 - `--format=json` - specify output format. default: `json`
+- `--no-sort` - keep CSV rows in the input order. default without `--comment`
 - `--objectMode` - use a plain object container `{value: value}` instead of primitives
 - `--output=R.json` - output filename. default: `STDOUT`
+- `--sort` - sort CSV rows by type and name. default with `--comment`
 - `--space=2` - JSON indent. default: 2
 - `--version` - show rdotjson version.
 - `--xml` - preserve raw XML strings, instead of plain text parsed

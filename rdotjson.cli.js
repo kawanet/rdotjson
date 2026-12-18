@@ -20,6 +20,12 @@ function main() {
     const cmd = process.argv[1].replace(/^.*\//, "");
     return error("Usage: " + cmd + " app/src/main/res/values/*.xml --output=R.json");
   }
+
+  // --no-sort arrives as {no: {sort: true}}
+  const noSort = options.no && options.no.sort;
+  if (noSort && options.sort) return error("--sort and --no-sort cannot be used together");
+  if (noSort) options.sort = false;
+
   const R = options.R = {};
   next();
 

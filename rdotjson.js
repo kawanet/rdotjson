@@ -1,7 +1,6 @@
 // rtojson.js
 
 const {parseDocument, DomUtils} = require("htmlparser2");
-const isReadableStream = require("is-stream").readable;
 const {getString} = require("./lib/get-string");
 const readFromStream = require("./gist/read-from-stream");
 const regexpForWildcard = require("./gist/regexp-for-wildcard");
@@ -211,6 +210,15 @@ function addAttributes(val, attr) {
 
 function isTrue(val) {
   return (val + "" === "true");
+}
+
+// duck typing, so that streams from the readable-stream package pass too
+function isReadableStream(stream) {
+  return stream != null && typeof stream === "object" &&
+    typeof stream.pipe === "function" &&
+    stream.readable !== false &&
+    typeof stream._read === "function" &&
+    typeof stream._readableState === "object";
 }
 
 /**

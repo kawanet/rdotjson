@@ -150,7 +150,10 @@ function rtojson(xml, options, callback) {
   function getValue(item) {
     let val;
 
-    if (options.xml) {
+    if (options.xml === "serialize") {
+      // write the parsed tree out again, so quotes and non-ASCII characters become references
+      val = DomUtils.getInnerHTML(item, {xmlMode: true});
+    } else if (options.xml) {
       // keep the inner XML as written in the source, e.g. <b> tags, CDATA sections and character references
       val = getInnerXML(item);
     } else {

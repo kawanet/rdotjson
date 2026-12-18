@@ -51,4 +51,18 @@ describe(TITLE, function() {
       done();
     });
   }));
+
+  it("{xml: 'serialize'}", {timeout: 1000}, () => new Promise((resolve, reject) => {
+    const done = (err) => (err ? reject(err) : resolve());
+    rdotjson(xml, {xml: "serialize"}, function(err, R) {
+      assert.ok(!err, err);
+      assert.ok(R);
+      assert.ok(R.string);
+
+      assert.equal(R.string.quote, "&quot;FOO&quot; \\&apos;BAR\\&apos;");
+
+      assert.equal(R.string.markup, "<font color=\"#ff4343\">FOO</font><i/><!-- BAR -->");
+      done();
+    });
+  }));
 });

@@ -78,6 +78,7 @@ rdotjson(xml, options, callback);
 - `{exclude: '*_android'}` - specify key names to exclude. Wildcard available.
 - `{objectMode: true}` - use plain object container: `{value: value}` instead of primitives.
 - `{xml: true}` - preserve raw XML strings, instead of plain text parsed.
+- `{xml: 'serialize'}` - serialize the parsed XML again, with quotes and non-ASCII characters as references.
 
 ### Object Mode
 
@@ -151,6 +152,7 @@ rdotjson app/src/main/res/values/strings.xml --format=csv > strings.csv
 - `--space=2` - JSON indent. default: 2
 - `--version` - show rdotjson version.
 - `--xml` - preserve raw XML strings, instead of plain text parsed
+- `--xml=serialize` - serialize the parsed XML again, with quotes and non-ASCII characters as references
 - `-` - input XML from `STDIN`
 
 ### CLI Formatters

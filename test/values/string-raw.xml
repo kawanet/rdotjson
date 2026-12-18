@@ -1,0 +1,9 @@
+<resources>
+    <string name="reference">&#169; &#x263A; &amp; &lt;b&gt;</string>
+    <string name="utf8">Café</string>
+    <string name="quote">"FOO" \'BAR\'</string>
+    <string name="markup"><font color='#ff4343'>FOO</font><i></i><!-- BAR --></string>
+    <string-array name="array">
+        <item>&#169; <b>FOO</b></item>
+    </string-array>
+</resources>
